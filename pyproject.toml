@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "starify"
+version = "1.0.0"
+description = "Convert photos into recognizable white-dot starfield art (CLI & PyQt5 Studio GUI)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "Pillow>=9.0",
+]
+
+[project.optional-dependencies]
+gui = [
+  "PyQt5>=5.15",
+]
+
+[project.scripts]
+starify = "starify:main"
+
+[project.gui-scripts]
+starify-gui = "starify_gui:main"
+
+[tool.setuptools]
+py-modules = ["starify", "starify_gui"]

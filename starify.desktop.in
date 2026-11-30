@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Starify Studio
+Comment=Convert photos into recognizable starfield patterns
+Exec=@BINDIR@/starify-gui %F
+Icon=starify
+Terminal=false
+Type=Application
+Categories=Graphics;2DGraphics;Photography;
+MimeType=image/jpeg;image/png;image/webp;image/bmp;image/tiff;
+Keywords=starfield;stars;photo;art;filter;
+StartupNotify=true
