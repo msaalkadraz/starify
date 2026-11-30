@@ -46,6 +46,8 @@ pip install ".[gui]"
 ### Studio GUI
 
 ```bash
+starify        # opens GUI when run with no arguments
+# or:
 starify-gui
 # or open a photo directly:
 starify-gui photo.jpg

@@ -416,6 +416,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     app = QApplication.instance() or QApplication(sys.argv)
+    app.setApplicationName("Starify Studio")
+    app.setDesktopFileName("starify")
     win = StarifyWindow(initial_path=args.photo)
     win.resize(1180, 680)
     win.show()

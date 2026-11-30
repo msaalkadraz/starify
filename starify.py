@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 import random
+import sys
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 
@@ -245,6 +246,18 @@ def _collect_inputs(inputs: list[Path]) -> list[Path]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    effective_argv = sys.argv[1:] if argv is None else argv
+    if not effective_argv:
+        try:
+            from starify_gui import main as gui_main
+        except ImportError as exc:
+            print(
+                f"GUI unavailable ({exc}). Pass input image path(s) to use CLI, or run 'starify --help'.",
+                file=sys.stderr,
+            )
+            return 1
+        return gui_main([])
+
     parser = argparse.ArgumentParser(
         description="Turn any photo (or folder of photos) into a white-dot starfield pattern."
     )
