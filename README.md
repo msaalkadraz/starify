@@ -25,18 +25,13 @@ Options:
 - `./install.sh --cli-only` — install only the CLI (`Pillow`, no `PyQt5`)
 - `./install.sh --prefix=/usr/local` — install into a custom prefix
 
-### Alternative: `pipx`
-
-```bash
-pipx install ".[gui]"
-```
-
-### Alternative: Direct `pip` (inside your own virtualenv)
+### Alternative: Run directly in a Python virtualenv
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install ".[gui]"
+pip install -r requirements.txt
+pip install .
 ```
 
 ---
